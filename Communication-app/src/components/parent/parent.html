@@ -1,0 +1,21 @@
+<div class="p-4 m-4 max-w-sm space-y-3 border rounded-lg shadow">
+  <label class="block font-semibold">Product name</label>
+
+  <input
+    type="text"
+    [(ngModel)]="productname"
+    placeholder="Enter product name"
+    class="w-full border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-400"
+  />
+
+  <app-child
+    [rating]="rating"
+    (ratingChange)="updateRating($event)">
+  </app-child>
+
+  <p class="text-sm">
+    ⭐ Rating of
+    <span class="font-semibold">{{ productname || 'Product' }}</span> :
+    <span class="font-bold">{{ rating }}</span>
+  </p>
+</div>
